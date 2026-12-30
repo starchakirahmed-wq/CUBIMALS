@@ -1,0 +1,19 @@
+{
+  "name": "cubimals",
+  "productName": "CUBIMALS",
+  "version": "1.0.0",
+  "description": "CUBIMALS: Grand Journey - desktop edition",
+  "main": "main.js",
+  "author": "CUBIMALS",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "copy-www": "node -e \"const fs=require('fs');fs.cpSync('../www','www',{recursive:true});\"",
+    "package": "electron-packager . CUBIMALS --platform=win32 --arch=x64 --out=dist --overwrite --asar --icon=icon.ico --prune=true --ignore=\"^/dist($|/)\" --win32metadata.CompanyName=CUBIMALS --win32metadata.FileDescription=CUBIMALS --win32metadata.ProductName=CUBIMALS --win32metadata.InternalName=CUBIMALS --win32metadata.OriginalFilename=CUBIMALS.exe"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.1.1",
+    "electron": "^45.8.2"
+  }
+}

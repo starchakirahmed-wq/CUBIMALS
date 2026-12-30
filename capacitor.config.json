@@ -1,0 +1,11 @@
+{
+  "appId": "com.cubimals.game",
+  "appName": "CUBIMALS",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0f1522",
+    "overrideUserAgent": "CUBIMALS-Android"
+  }
+}
