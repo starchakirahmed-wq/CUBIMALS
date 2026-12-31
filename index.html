@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CUBIMALS — المرحلة الأولى: ساحة القلعة</title>
+  <title>CUBIMALS — رحلة العوالم العشرة</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,8 +12,8 @@
     <header id="hud">
       <div class="hud-group">
         <div class="hud-badge title-badge">
-          <span class="badge-icon">🏰</span>
-          <span>المرحلة ١: ساحة القلعة</span>
+          <span class="badge-icon">🌀</span>
+          <span id="world-name">ساحة القلعة</span>
         </div>
         <div class="hud-stat">
           <span class="stat-label">الصحة</span>
@@ -26,20 +26,16 @@
 
       <div class="hud-group">
         <div class="hud-stat">
-          <span class="stat-label">الموجة</span>
-          <span id="wave-text" class="stat-value highlight">1 / 3</span>
+          <span class="stat-label">الجولة</span>
+          <span id="wave-text" class="stat-value highlight">1 / 10</span>
         </div>
         <div class="hud-stat">
           <span class="stat-label">النقاط</span>
           <span id="score-text" class="stat-value">0</span>
         </div>
-        <div class="hud-stat">
-          <span class="stat-label">الرماح</span>
-          <span id="spears-text" class="stat-value">∞</span>
-        </div>
         <button id="touch-toggle-btn" class="hud-btn" title="إظهار / إخفاء أزرار الموبايل">📱</button>
         <button id="mute-btn" class="hud-btn" title="كتم / تشغيل الصوت">🔊</button>
-        <button id="restart-btn" class="hud-btn" title="إعادة المرحلة">↻</button>
+        <button id="restart-btn" class="hud-btn" title="إعادة اللعب">↻</button>
       </div>
     </header>
 
@@ -50,17 +46,21 @@
       <!-- Start / Victory / Game Over Overlay -->
       <div id="overlay" class="overlay visible">
         <div class="overlay-card">
-          <div id="overlay-badge" class="overlay-badge">المرحلة الأولى</div>
+          <div id="overlay-badge" class="overlay-badge">10 جولات • 10 عوالم</div>
           <h1 id="overlay-title">حارسة القلعة</h1>
           <p id="overlay-desc" class="overlay-desc"></p>
           <button id="start-btn" class="primary-btn">ابدأ ⚔️</button>
         </div>
       </div>
 
-      <!-- Mobile / Touch Controls -->
-      <div id="touch-controls" class="touch-controls">
+      <!-- Mobile / Touch Controls (Always LTR: Joystick Left, Actions Right) -->
+      <div id="touch-controls" class="touch-controls" dir="ltr">
         <div id="joystick-zone" class="joystick-zone">
           <div id="joystick-base" class="joystick-base">
+            <span class="joy-dir up">▲</span>
+            <span class="joy-dir down">▼</span>
+            <span class="joy-dir left">◄</span>
+            <span class="joy-dir right">►</span>
             <div id="joystick-knob" class="joystick-knob"></div>
           </div>
         </div>
@@ -72,7 +72,7 @@
       </div>
     </main>
 
-    <!-- Bottom Controls Bar -->
+    <!-- Bottom Controls Bar (Desktop) -->
     <footer id="controls-bar">
       <span>الحركة: <b>WASD / الأسهم</b></span>
       <span>القفز: <b>Space</b></span>
@@ -85,7 +85,8 @@
   <script>
     window.GAME_ASSETS = {
       map: 'assets/level1-map.jpg',
-      girl: 'assets/archer-girl.png'
+      girl: 'assets/archer-girl.png',
+      spritesDir: 'assets/sprites/'
     };
   </script>
   <script src="game.js"></script>
